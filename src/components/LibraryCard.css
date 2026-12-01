@@ -1,0 +1,17 @@
+.library-card {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+
+  background-color: #515151;
+  color: white;
+}
+
+.library-card > * {
+  flex: 1 1 250px;
+}
+
+.library-card img {
+  max-width: 250px;
+  height: auto;
+}
