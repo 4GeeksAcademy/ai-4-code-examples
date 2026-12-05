@@ -95,4 +95,3 @@ The list endpoint currently returns the complete collection without pagination o
 - The application makes only read requests to the LibraryAPI for this feature.
 
 ## Open questions
-

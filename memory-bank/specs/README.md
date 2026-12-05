@@ -19,8 +19,8 @@ Specs will contain:
 
 ## Index
 
-| File | Description | State |
-| ---- | ----------- | ----- |
+| File                                       | Description                                                  | State |
+| ------------------------------------------ | ------------------------------------------------------------ | ----- |
 | [01-book-library.md](./01-book-library.md) | Read-only book index and details pages backed by LibraryAPI. | draft |
 
 ## State Legend
