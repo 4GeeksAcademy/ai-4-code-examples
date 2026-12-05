@@ -1,0 +1,18 @@
+.alert-grid {
+  grid-template-areas:
+    "title close"
+    "message message";
+  grid-template-columns: auto 1rem;
+
+  & h3 {
+    grid-area: title;
+  }
+
+  & div {
+    grid-area: close;
+  }
+
+  & p {
+    grid-area: message;
+  }
+}
