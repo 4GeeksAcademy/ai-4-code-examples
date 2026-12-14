@@ -1,6 +1,6 @@
 ---
 title: Specs
-summary: Specs index for the ATP project.
+summary: Specs index for the HTL project.
 ---
 
 # Specs
@@ -19,9 +19,9 @@ Specs will contain:
 
 ## Index
 
-| File                                       | Description                                                  | State |
-| ------------------------------------------ | ------------------------------------------------------------ | ----- |
-| [01-book-library.md](./01-book-library.md) | Read-only book index and details pages backed by LibraryAPI. | draft |
+| File | Description | State |
+| ---- | ----------- | ----- |
+| [01-restful-api-todo-demo.md](./01-restful-api-todo-demo.md) | CRUD todo app for demonstrating frontend interactions with a REST API. | draft |
 
 ## State Legend
 

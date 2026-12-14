@@ -1,12 +1,16 @@
 ---
-title: ATP Project Architecture
-summary: A list of technologies and infrastructure used in the ATP project.
+title: HTL Project Architecture
+summary: A list of technologies and infrastructure used in the HTL project.
 ---
 
-# ATP Project Architecture
+# HTL Project Architecture
 
 ## Frontend
 
-- This is just a list of the technologies and libraries you'll be using.
-- NextJS with the app router
-- TailwindCSS
+- NextJS using the standard project setup with app router from `npx create-next-app@latest`
+- TailwindCSS for styling (provided by `create-next-app`)
+- TS/JS `fetch` for API calls
+
+## Backend
+
+- Use the 4Geeks Playground Todo API for the backend: https://playground.4geeks.com/todo/docs

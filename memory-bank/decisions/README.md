@@ -1,6 +1,6 @@
 ---
 title: Decisions
-summary: ADRs and decisions index for the ATP project.
+summary: ADRs and decisions index for the HTL project.
 ---
 
 # Decisions

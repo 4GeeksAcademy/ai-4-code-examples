@@ -1,34 +1,22 @@
 ---
-title: ATP Product Context
-summary: The core overview of the ATP product and high-level plans.
+title: HTL Product Context
+summary: The core overview of the HTL product and high-level plans.
 ---
 
-# ATP Product Context
+# HTL Product Context
 
-Short elevator pitch explaining the core of ATP.  Maybe a paragraph of text.  Talk about your target users and the market that you are trying to reach.
+Household Todo List is a SPA meant to let me and my cats keep track of all the things we have on our plates across multiple devices.
 
 ## Key Features
 
-- This is a bulleted list of features.
-- It contains the list of the core functionality of your project.
-    - Bullets can have their own bulleted lists too.
+- An index of all users on the HTL app.
+- Individual user pages with a list of todos for quick reference or to mark todos as done quickly.
+- Individual todo pages, with the ability to edit the todo description, or to send a todo to another user's todo list.
 
 ## Success Metrics
 
-- What you are going to measure to determine success.
-- Daily active user count.
-- Engagement rates.
-
-## Project Goals
-
-- A list of things you want the project to achieve.
-
-## Project Antigoals
-
-- A list of things that you explicitly aren't looking to have as part of the project.
+- 3 Daily active users (myself, and my two cats.)
 
 ## User Personas
 
-- These are effectively storified users.
-- **Arbitrary Admin User**: Wants to distribute ATP accounts to end users.
-- **Aribitrary End User**: Wants to use ATP to power their cells.
+- Todo List User: Just wants a simple todo list that they can use with small groups to keep track of tasks.

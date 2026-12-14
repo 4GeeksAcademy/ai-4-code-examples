@@ -7,7 +7,7 @@ summary: Index file for the memory bank, showing what files and directories are 
 
 # Memory Bank
 
-This is the memory bank for **Arbitrary Tech Project** (or ATP for short.) This memory bank contains the core documents for this project.
+This is the memory bank for **Household Todo List** (or HTL for short.) This memory bank contains the core documents for this project.
 
 ## Index
 
