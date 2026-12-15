@@ -1,0 +1,339 @@
+.page {
+  min-height: 100vh;
+  padding: 64px 24px 48px;
+  background:
+    radial-gradient(
+      ellipse at 15% 8%,
+      rgba(214, 232, 203, 0.55),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 92% 18%,
+      rgba(248, 222, 197, 0.5),
+      transparent 32%
+    ),
+    #f6f5ef;
+}
+
+.shell {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.eyebrow {
+  margin: 0 0 10px;
+  color: #76816d;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+.title {
+  margin: 0;
+  color: #27352b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 6vw, 54px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+.subtitle {
+  margin: 13px 0 0;
+  color: #7d8279;
+  font-size: 15px;
+}
+.apiLink {
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  border: 1px solid #dfe2d8;
+  border-radius: 999px;
+  color: #56624f;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.apiLink:hover {
+  background: #fff;
+}
+.card {
+  overflow: hidden;
+  border: 1px solid rgba(92, 108, 80, 0.12);
+  border-radius: 20px;
+  background: rgba(255, 255, 252, 0.92);
+  box-shadow: 0 20px 60px rgba(69, 72, 54, 0.08);
+}
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 25px 32px;
+  border-bottom: 1px solid #eeeee8;
+}
+.cardHeader h2 {
+  margin: 0;
+  color: #2d3b30;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 500;
+}
+.count {
+  display: inline-grid;
+  min-width: 24px;
+  height: 24px;
+  place-items: center;
+  margin-left: 7px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #eef1e9;
+  color: #72806a;
+  font:
+    700 11px Arial,
+    sans-serif;
+  vertical-align: 3px;
+}
+.userList {
+  margin: 0;
+  padding: 8px 32px;
+  list-style: none;
+}
+.userLink {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #f0f0eb;
+  color: #414a3e;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.userList li:last-child .userLink {
+  border-bottom: 0;
+}
+.userLink:hover {
+  color: #637957;
+}
+.avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf1e7;
+  color: #647858;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+.userName {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 650;
+}
+.arrow {
+  color: #a6ad9f;
+  font-size: 18px;
+  transition: transform 0.15s;
+}
+.userLink:hover .arrow {
+  transform: translateX(3px);
+  color: #637957;
+}
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 21px;
+  color: #718065;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.backLink:hover {
+  color: #46563d;
+}
+.profileTop {
+  padding: 30px 32px 25px;
+  border-bottom: 1px solid #eeeee8;
+}
+.profileName {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.profileAvatar {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf1e7;
+  color: #647858;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+}
+.profileName h2 {
+  margin: 0;
+  color: #2d3b30;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 500;
+}
+.taskTitle {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+  padding: 20px 32px 8px;
+  color: #3b4739;
+  font-size: 12px;
+  font-weight: 750;
+}
+.taskTitle small {
+  color: #a0a499;
+  font-size: 11px;
+  font-weight: 400;
+}
+.todoList {
+  margin: 0;
+  padding: 0 32px 10px;
+  list-style: none;
+}
+.todo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  border-bottom: 1px solid #f0f0eb;
+  color: #414a3e;
+  font-size: 14px;
+}
+.todo:last-child {
+  border-bottom: 0;
+}
+.status {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1.5px solid #d5dacf;
+  border-radius: 6px;
+  color: transparent;
+  font-size: 12px;
+}
+.complete .status {
+  border-color: #829476;
+  background: #829476;
+  color: white;
+}
+.complete .label {
+  color: #a5a99f;
+  text-decoration: line-through;
+}
+.loading,
+.empty,
+.error {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 28px;
+  color: #92988c;
+  font-size: 13px;
+  text-align: center;
+}
+.empty strong {
+  color: #596553;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+.spinner {
+  width: 21px;
+  height: 21px;
+  border: 2px solid #e2e8dc;
+  border-top-color: #718562;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.error {
+  color: #944c41;
+}
+.error strong {
+  font-size: 15px;
+}
+.retry {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 9px 14px;
+  border: 1px solid #dfe2d8;
+  border-radius: 8px;
+  background: white;
+  color: #56624f;
+  font: inherit;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+.retry:hover {
+  background: #f7f8f4;
+}
+.emptyIndex {
+  padding: 48px 24px;
+  color: #858c7f;
+  font-size: 13px;
+  text-align: center;
+}
+.learningNote {
+  margin: 21px 0 0;
+  color: #92968b;
+  font-size: 11px;
+  text-align: center;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+@media (max-width: 600px) {
+  .page {
+    padding: 37px 14px;
+  }
+  .header {
+    flex-direction: column;
+    margin-bottom: 28px;
+  }
+  .userList {
+    padding: 6px 20px;
+  }
+  .cardHeader,
+  .profileTop {
+    padding-right: 21px;
+    padding-left: 21px;
+  }
+  .taskTitle {
+    padding-right: 21px;
+    padding-left: 21px;
+  }
+  .todoList {
+    padding-right: 21px;
+    padding-left: 21px;
+  }
+}

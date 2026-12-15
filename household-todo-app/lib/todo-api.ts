@@ -35,7 +35,15 @@ export class HttpError extends Error {
   }
 }
 
-async function request<T>(path: string, options: RequestInit = {}): Promise<T | undefined> {
+export function getErrorMessage(error: unknown): string {
+  if (error instanceof Error) return error.message;
+  return "An unexpected error occurred.";
+}
+
+async function request<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<T | undefined> {
   let response: Response;
   try {
     response = await fetch(`${API_BASE_URL}${path}`, {
@@ -47,7 +55,9 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T | 
       cache: "no-store",
     });
   } catch {
-    throw new Error("Could not reach the Todo API. Check your connection and try again.");
+    throw new Error(
+      "Could not reach the Todo API. Check your connection and try again.",
+    );
   }
 
   if (!response.ok) {
@@ -58,12 +68,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T | 
         const detail = (body as { detail: unknown }).detail;
         if (typeof detail === "string") message = detail;
         else if (Array.isArray(detail)) {
-          message = detail.map((item) => {
-            if (typeof item === "object" && item !== null && "msg" in item) {
-              return String((item as { msg: unknown }).msg);
-            }
-            return "Invalid request.";
-          }).join(" ");
+          message = detail
+            .map((item) => {
+              if (typeof item === "object" && item !== null && "msg" in item) {
+                return String((item as { msg: unknown }).msg);
+              }
+              return "Invalid request.";
+            })
+            .join(" ");
         }
       }
     } catch {
@@ -84,20 +96,28 @@ export async function getUsers(): Promise<User[]> {
 }
 
 export function getUser(userName: string): Promise<UserWithTodos> {
-  return request<UserWithTodos>(`/users/${encodeURIComponent(userName)}`).then((result) => {
-    if (!result) throw new Error("The API returned an empty user response.");
-    return result;
-  });
+  return request<UserWithTodos>(`/users/${encodeURIComponent(userName)}`).then(
+    (result) => {
+      if (!result) throw new Error("The API returned an empty user response.");
+      return result;
+    },
+  );
 }
 
-export function createTodo(userName: string, todo: TodoInput): Promise<Todo | undefined> {
+export function createTodo(
+  userName: string,
+  todo: TodoInput,
+): Promise<Todo | undefined> {
   return request<Todo>(`/todos/${encodeURIComponent(userName)}`, {
     method: "POST",
     body: JSON.stringify(todo),
   });
 }
 
-export function updateTodo(todoId: number, updates: Partial<TodoInput>): Promise<void> {
+export function updateTodo(
+  todoId: number,
+  updates: Partial<TodoInput>,
+): Promise<void> {
   return request<void>(`/todos/${todoId}`, {
     method: "PUT",
     body: JSON.stringify(updates),
@@ -105,5 +125,7 @@ export function updateTodo(todoId: number, updates: Partial<TodoInput>): Promise
 }
 
 export function deleteTodo(todoId: number): Promise<void> {
-  return request<void>(`/todos/${todoId}`, { method: "DELETE" }).then(() => undefined);
+  return request<void>(`/todos/${todoId}`, { method: "DELETE" }).then(
+    () => undefined,
+  );
 }

@@ -70,13 +70,13 @@ As a household member, I want to view and manage a list of todos associated with
 
 The API documentation is published at [4Geeks Playground Todo API](https://playground.4geeks.com/todo/docs). Its OpenAPI server prefix is `/todo`, so the full base URL is `https://playground.4geeks.com/todo`.
 
-| App action | Method and path | Request/response notes |
-| --- | --- | --- |
-| List users | `GET /todo/users` | Returns `{ "users": [{ "name", "id" }] }`; supports `offset` and `limit`. |
-| Read selected user and todos | `GET /todo/users/{user_name}` | Returns the user's `name` and `todos`; todo fields are `id`, `label`, and `is_done`. |
-| Create a todo | `POST /todo/todos/{user_name}` | JSON body requires `label`; `is_done` defaults to `false`. Success is documented as `201`. |
-| Update a todo | `PUT /todo/todos/{todo_id}` | JSON body may include `label` and/or `is_done`. Success is documented as `200`. |
-| Delete a todo | `DELETE /todo/todos/{todo_id}` | Success is documented as `200` or `204`. |
+| App action                   | Method and path                | Request/response notes                                                                     |
+| ---------------------------- | ------------------------------ | ------------------------------------------------------------------------------------------ |
+| List users                   | `GET /todo/users`              | Returns `{ "users": [{ "name", "id" }] }`; supports `offset` and `limit`.                  |
+| Read selected user and todos | `GET /todo/users/{user_name}`  | Returns the user's `name` and `todos`; todo fields are `id`, `label`, and `is_done`.       |
+| Create a todo                | `POST /todo/todos/{user_name}` | JSON body requires `label`; `is_done` defaults to `false`. Success is documented as `201`. |
+| Update a todo                | `PUT /todo/todos/{todo_id}`    | JSON body may include `label` and/or `is_done`. Success is documented as `200`.            |
+| Delete a todo                | `DELETE /todo/todos/{todo_id}` | Success is documented as `200` or `204`.                                                   |
 
 Creating a user with `POST /todo/users/{user_name}` is available if a learner needs a new list; it does not require a request body and documents `201` success. User deletion is not part of this demo.
 

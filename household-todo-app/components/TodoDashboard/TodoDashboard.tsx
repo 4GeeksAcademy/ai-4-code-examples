@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   createTodo,
   deleteTodo,
@@ -27,7 +28,9 @@ export default function TodoDashboard() {
   const [newLabel, setNewLabel] = useState("");
   const [editingId, setEditingId] = useState<number | null>(null);
   const [editingLabel, setEditingLabel] = useState("");
-  const [transferTargets, setTransferTargets] = useState<Record<number, string>>({});
+  const [transferTargets, setTransferTargets] = useState<
+    Record<number, string>
+  >({});
   const [pending, setPending] = useState<Record<string, PendingAction>>({});
   const [usersLoading, setUsersLoading] = useState(true);
   const [todosLoading, setTodosLoading] = useState(true);
@@ -114,7 +117,11 @@ export default function TodoDashboard() {
     if (!begin(key, "update")) return;
     try {
       await updateTodo(todo.id, { is_done: !todo.is_done });
-      setTodos((current) => current.map((item) => item.id === todo.id ? { ...item, is_done: !todo.is_done } : item));
+      setTodos((current) =>
+        current.map((item) =>
+          item.id === todo.id ? { ...item, is_done: !todo.is_done } : item,
+        ),
+      );
       setNotice("Todo updated.");
     } catch (caught) {
       setError(explainError(caught));
@@ -139,7 +146,11 @@ export default function TodoDashboard() {
     if (!begin(key, "update")) return;
     try {
       await updateTodo(todo.id, { label });
-      setTodos((current) => current.map((item) => item.id === todo.id ? { ...item, label } : item));
+      setTodos((current) =>
+        current.map((item) =>
+          item.id === todo.id ? { ...item, label } : item,
+        ),
+      );
       setEditingId(null);
       setNotice("Todo description updated.");
     } catch (caught) {
@@ -150,7 +161,8 @@ export default function TodoDashboard() {
   }
 
   async function handleDelete(todo: Todo) {
-    if (!window.confirm(`Delete “${todo.label}”? This cannot be undone.`)) return;
+    if (!window.confirm(`Delete “${todo.label}”? This cannot be undone.`))
+      return;
     const key = `todo-${todo.id}`;
     if (!begin(key, "delete")) return;
     try {
@@ -170,14 +182,24 @@ export default function TodoDashboard() {
       setError("Choose a different user to transfer this todo.");
       return;
     }
-    if (!window.confirm(`Transfer “${todo.label}” to ${destination}? The source todo will be deleted.`)) return;
+    if (
+      !window.confirm(
+        `Transfer “${todo.label}” to ${destination}? The source todo will be deleted.`,
+      )
+    )
+      return;
 
     const key = `todo-${todo.id}`;
     if (!begin(key, "transfer")) return;
     try {
-      await createTodo(destination, { label: todo.label, is_done: todo.is_done });
+      await createTodo(destination, {
+        label: todo.label,
+        is_done: todo.is_done,
+      });
     } catch (caught) {
-      setError(`Could not create the destination copy. The original is unchanged. ${explainError(caught)}`);
+      setError(
+        `Could not create the destination copy. The original is unchanged. ${explainError(caught)}`,
+      );
       finish(key);
       return;
     }
@@ -187,7 +209,9 @@ export default function TodoDashboard() {
       setTodos((current) => current.filter((item) => item.id !== todo.id));
       setNotice(`Todo transferred to ${destination}.`);
     } catch (caught) {
-      setError(`The destination copy was created, but the original could not be deleted. Both todos may now exist. ${explainError(caught)}`);
+      setError(
+        `The destination copy was created, but the original could not be deleted. Both todos may now exist. ${explainError(caught)}`,
+      );
       try {
         await refreshTodos(selectedUser);
       } catch {
@@ -205,11 +229,21 @@ export default function TodoDashboard() {
           <div>
             <p className={styles.eyebrow}>HOUSEHOLD TODO LIST · API DEMO</p>
             <h1>Make room for what matters.</h1>
-            <p className={styles.subtitle}>A tiny task board, powered by a real REST API.</p>
+            <p className={styles.subtitle}>
+              A tiny task board, powered by a real REST API.
+            </p>
           </div>
-          <a className={styles.apiLink} href="https://playground.4geeks.com/todo/docs" target="_blank" rel="noreferrer">
+          <a
+            className={styles.apiLink}
+            href="https://playground.4geeks.com/todo/docs"
+            target="_blank"
+            rel="noreferrer"
+          >
             API documentation <span aria-hidden="true">↗</span>
           </a>
+          <Link className={styles.apiLink} href="/users">
+            Browse users <span aria-hidden="true">→</span>
+          </Link>
         </header>
 
         <section className={styles.board} aria-labelledby="board-title">
@@ -223,13 +257,20 @@ export default function TodoDashboard() {
               {usersLoading ? (
                 <span className={styles.loadingInline}>Loading users…</span>
               ) : users.length > 0 ? (
-                <select value={selectedUser} onChange={(event) => {
-                  setTodos([]);
-                  setTodosLoading(true);
-                  setError("");
-                  setSelectedUser(event.target.value);
-                }}>
-                  {users.map((user) => <option value={user.name} key={user.id}>{user.name}</option>)}
+                <select
+                  value={selectedUser}
+                  onChange={(event) => {
+                    setTodos([]);
+                    setTodosLoading(true);
+                    setError("");
+                    setSelectedUser(event.target.value);
+                  }}
+                >
+                  {users.map((user) => (
+                    <option value={user.name} key={user.id}>
+                      {user.name}
+                    </option>
+                  ))}
                 </select>
               ) : (
                 <span className={styles.loadingInline}>No users found</span>
@@ -237,11 +278,21 @@ export default function TodoDashboard() {
             </label>
           </div>
 
-          {error && <p className={styles.alert} role="alert">{error}</p>}
-          {notice && !error && <p className={styles.notice} role="status">{notice}</p>}
+          {error && (
+            <p className={styles.alert} role="alert">
+              {error}
+            </p>
+          )}
+          {notice && !error && (
+            <p className={styles.notice} role="status">
+              {notice}
+            </p>
+          )}
 
           <form className={styles.addForm} onSubmit={handleCreate}>
-            <label className={styles.srOnly} htmlFor="new-todo">New todo description</label>
+            <label className={styles.srOnly} htmlFor="new-todo">
+              New todo description
+            </label>
             <input
               id="new-todo"
               value={newLabel}
@@ -250,48 +301,142 @@ export default function TodoDashboard() {
               maxLength={250}
               required
             />
-            <button className={styles.primaryButton} disabled={!selectedUser || Boolean(pending.create)} type="submit">
+            <button
+              className={styles.primaryButton}
+              disabled={!selectedUser || Boolean(pending.create)}
+              type="submit"
+            >
               {pending.create ? "Adding…" : "Add todo"}
             </button>
           </form>
 
           <div className={styles.listHeading}>
-            <h3>Tasks <span>{todos.length}</span></h3>
+            <h3>
+              Tasks <span>{todos.length}</span>
+            </h3>
             <p>Small steps make a good day.</p>
           </div>
 
           {todosLoading ? (
-            <div className={styles.emptyState} role="status"><span className={styles.spinner} />Loading your todos…</div>
+            <div className={styles.emptyState} role="status">
+              <span className={styles.spinner} />
+              Loading your todos…
+            </div>
           ) : todos.length === 0 ? (
-            <div className={styles.emptyState}><span className={styles.emptyIcon}>✳</span><strong>Your list is clear.</strong><span>Add a todo to get started.</span></div>
+            <div className={styles.emptyState}>
+              <span className={styles.emptyIcon}>✳</span>
+              <strong>Your list is clear.</strong>
+              <span>Add a todo to get started.</span>
+            </div>
           ) : (
             <ul className={styles.todoList}>
               {todos.map((todo) => {
                 const busy = Boolean(pending[`todo-${todo.id}`]);
                 return (
-                  <li className={`${styles.todo} ${todo.is_done ? styles.done : ""}`} key={todo.id}>
+                  <li
+                    className={`${styles.todo} ${todo.is_done ? styles.done : ""}`}
+                    key={todo.id}
+                  >
                     {editingId === todo.id ? (
-                      <form className={styles.editForm} onSubmit={(event) => handleSaveEdit(event, todo)}>
-                        <input aria-label="Edit todo description" autoFocus value={editingLabel} onChange={(event) => setEditingLabel(event.target.value)} maxLength={250} required />
-                        <button className={styles.smallButton} type="submit" disabled={busy}>Save</button>
-                        <button className={styles.textButton} type="button" onClick={() => setEditingId(null)}>Cancel</button>
+                      <form
+                        className={styles.editForm}
+                        onSubmit={(event) => handleSaveEdit(event, todo)}
+                      >
+                        <input
+                          aria-label="Edit todo description"
+                          autoFocus
+                          value={editingLabel}
+                          onChange={(event) =>
+                            setEditingLabel(event.target.value)
+                          }
+                          maxLength={250}
+                          required
+                        />
+                        <button
+                          className={styles.smallButton}
+                          type="submit"
+                          disabled={busy}
+                        >
+                          Save
+                        </button>
+                        <button
+                          className={styles.textButton}
+                          type="button"
+                          onClick={() => setEditingId(null)}
+                        >
+                          Cancel
+                        </button>
                       </form>
                     ) : (
                       <>
                         <label className={styles.todoLabel}>
-                          <input type="checkbox" checked={todo.is_done} disabled={busy} onChange={() => handleToggle(todo)} aria-label={`${todo.is_done ? "Mark incomplete" : "Mark complete"}: ${todo.label}`} />
-                          <span className={styles.checkmark} aria-hidden="true">✓</span>
+                          <input
+                            type="checkbox"
+                            checked={todo.is_done}
+                            disabled={busy}
+                            onChange={() => handleToggle(todo)}
+                            aria-label={`${todo.is_done ? "Mark incomplete" : "Mark complete"}: ${todo.label}`}
+                          />
+                          <span className={styles.checkmark} aria-hidden="true">
+                            ✓
+                          </span>
                           <span className={styles.todoText}>{todo.label}</span>
                         </label>
                         <div className={styles.actions}>
-                          <button className={styles.textButton} type="button" disabled={busy} onClick={() => startEditing(todo)}>Edit</button>
-                          <label className={styles.srOnly} htmlFor={`transfer-${todo.id}`}>Transfer {todo.label} to</label>
-                          <select id={`transfer-${todo.id}`} className={styles.transferSelect} value={transferTargets[todo.id] ?? ""} disabled={busy} onChange={(event) => setTransferTargets((current) => ({ ...current, [todo.id]: event.target.value }))}>
+                          <button
+                            className={styles.textButton}
+                            type="button"
+                            disabled={busy}
+                            onClick={() => startEditing(todo)}
+                          >
+                            Edit
+                          </button>
+                          <label
+                            className={styles.srOnly}
+                            htmlFor={`transfer-${todo.id}`}
+                          >
+                            Transfer {todo.label} to
+                          </label>
+                          <select
+                            id={`transfer-${todo.id}`}
+                            className={styles.transferSelect}
+                            value={transferTargets[todo.id] ?? ""}
+                            disabled={busy}
+                            onChange={(event) =>
+                              setTransferTargets((current) => ({
+                                ...current,
+                                [todo.id]: event.target.value,
+                              }))
+                            }
+                          >
                             <option value="">Move to…</option>
-                            {users.filter((user) => user.name !== selectedUser).map((user) => <option key={user.id} value={user.name}>{user.name}</option>)}
+                            {users
+                              .filter((user) => user.name !== selectedUser)
+                              .map((user) => (
+                                <option key={user.id} value={user.name}>
+                                  {user.name}
+                                </option>
+                              ))}
                           </select>
-                          <button className={styles.textButton} type="button" disabled={busy || !transferTargets[todo.id]} onClick={() => handleTransfer(todo)}>{pending[`todo-${todo.id}`] === "transfer" ? "Moving…" : "Move"}</button>
-                          <button className={styles.deleteButton} type="button" disabled={busy} onClick={() => handleDelete(todo)} aria-label={`Delete ${todo.label}`}>Delete</button>
+                          <button
+                            className={styles.textButton}
+                            type="button"
+                            disabled={busy || !transferTargets[todo.id]}
+                            onClick={() => handleTransfer(todo)}
+                          >
+                            {pending[`todo-${todo.id}`] === "transfer"
+                              ? "Moving…"
+                              : "Move"}
+                          </button>
+                          <button
+                            className={styles.deleteButton}
+                            type="button"
+                            disabled={busy}
+                            onClick={() => handleDelete(todo)}
+                            aria-label={`Delete ${todo.label}`}
+                          >
+                            Delete
+                          </button>
                         </div>
                       </>
                     )}
@@ -302,12 +447,17 @@ export default function TodoDashboard() {
           )}
 
           <footer className={styles.boardFooter}>
-            <span><span className={styles.liveDot} /> Connected to 4Geeks Todo API</span>
+            <span>
+              <span className={styles.liveDot} /> Connected to 4Geeks Todo API
+            </span>
             <span>Changes save as you go</span>
           </footer>
         </section>
 
-        <p className={styles.learningNote}>Follow every request in your browser&apos;s <strong>Network</strong> tab. That&apos;s where the REST happens.</p>
+        <p className={styles.learningNote}>
+          Follow every request in your browser&apos;s <strong>Network</strong>{" "}
+          tab. That&apos;s where the REST happens.
+        </p>
       </div>
     </main>
   );

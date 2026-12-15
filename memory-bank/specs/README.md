@@ -19,9 +19,10 @@ Specs will contain:
 
 ## Index
 
-| File | Description | State |
-| ---- | ----------- | ----- |
-| [01-restful-api-todo-demo.md](./01-restful-api-todo-demo.md) | CRUD todo app for demonstrating frontend interactions with a REST API. | draft |
+| File                                                             | Description                                                             | State |
+| ---------------------------------------------------------------- | ----------------------------------------------------------------------- | ----- |
+| [01-restful-api-todo-demo.md](./01-restful-api-todo-demo.md)     | CRUD todo app for demonstrating frontend interactions with a REST API.  | draft |
+| [02-user-index-and-profiles.md](./02-user-index-and-profiles.md) | Users index and per-user todo pages using dynamic routes and API reads. | draft |
 
 ## State Legend
 
