@@ -1,10 +1,11 @@
 interface IBook {
   title: string;
-  pages: Record<number, IPage>;
+  pages: IPage[];
 }
 
 interface ILibraryBook {
-  title: string;
+  id?: number | null;
+  title?: string | null;
   author?: string | null;
   cover?: string | null;
   num_pages?: number | null;
@@ -13,7 +14,6 @@ interface ILibraryBook {
   isbn10?: string | null;
   is_awesome?: boolean;
   have_read?: boolean;
-  id?: number | null;
 }
 
 interface IPage {

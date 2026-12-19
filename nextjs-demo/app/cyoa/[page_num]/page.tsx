@@ -1,6 +1,8 @@
 import CYOAPage from "@/components/cyoa/CYOAPage";
 import cyoa_book from "@/data/adventure";
 
+export const instant = false;
+
 interface PageProps {
   params: Promise<{
     page_num: number;

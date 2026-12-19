@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Suspense } from "react";
+
+export const instant = false;
 
 interface HelloNameProps {
   params: Promise<{

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { json } from "stream/consumers";
 
 interface LibraryCardProps {
@@ -7,7 +8,9 @@ interface LibraryCardProps {
 const LibraryCard = ({ book }: LibraryCardProps) => {
   return (
     <article className="max-w-lg px-2 py-3 border-solid border-white border-2 rounded-md mb-3 mx-auto">
-      <h2>{book?.title}</h2>
+      <Link href={`/library/${book.id}`}>
+        <h2>{book?.title}</h2>
+      </Link>
       <h3>{book?.author || "Unknown Author"}</h3>
     </article>
   );

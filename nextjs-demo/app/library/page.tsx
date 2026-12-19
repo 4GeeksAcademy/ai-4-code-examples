@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect, useContext } from "react";
+
 import LibraryCard from "@/components/library_card/LibraryCard";
-import { useEffect, useState } from "react";
+import { AppContext } from "@/stores/global_reducer";
 
 const Page = () => {
-  const [books, setBooks] = useState([]);
+  // @ts-ignore
+  const { store, dispatch } = useContext(AppContext);
 
   useEffect(() => {
     const getLibrary = async () => {
@@ -15,7 +18,10 @@ const Page = () => {
       }
 
       const data = await resp.json();
-      setBooks(data.books);
+      dispatch({
+        type: "read_books",
+        payload: data.books,
+      });
     };
 
     getLibrary();
@@ -23,7 +29,9 @@ const Page = () => {
 
   return (
     <>
-      {books.map(book => <LibraryCard book={books.length ? book : {}} />)}
+      {store.books.map((book: ILibraryBook) => (
+        <LibraryCard book={store.books.length ? book : {}} key={book.id} />
+      ))}
     </>
   );
 };

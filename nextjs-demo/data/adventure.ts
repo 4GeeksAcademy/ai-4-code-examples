@@ -1,7 +1,7 @@
 const cyoa_book: IBook = {
   title: "The perilous adventure of the persnickety programmer!",
-  pages: {
-    0: {
+  pages: [
+    {
       page_number: 0,
       img: "/everything_explodes.jpg",
       img_alt: "A scan of a page from a choose your own adventure book.",
@@ -23,7 +23,7 @@ const cyoa_book: IBook = {
       ],
       is_ending: false,
     },
-    1: {
+    {
       page_number: 0,
       img: "/everything_explodes.jpg",
       img_alt: "A scan of a page from a choose your own adventure book.",
@@ -38,7 +38,7 @@ const cyoa_book: IBook = {
       ],
       is_ending: false,
     },
-    2: {
+    {
       page_number: 0,
       img: "/everything_explodes.jpg",
       img_alt: "A scan of a page from a choose your own adventure book.",
@@ -47,7 +47,7 @@ const cyoa_book: IBook = {
       choices: [],
       is_ending: true,
     },
-    3: {
+    {
       page_number: 0,
       img: "/everything_explodes.jpg",
       img_alt: "A scan of a page from a choose your own adventure book.",
@@ -56,7 +56,7 @@ const cyoa_book: IBook = {
       choices: [],
       is_ending: true,
     },
-  },
+  ],
 };
 
 export default cyoa_book;
